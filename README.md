@@ -1,78 +1,46 @@
-# SharePlate — Full-stack Food Waste Rescue Platform
+# SharePlate: Food Waste Rescue Platform
 
-This package contains the original SharePlate front-end prototype plus a Flask + MySQL REST API for accounts, donations, claims, notifications, admin summaries and CSV reports.
+HackXpress 2026 | Theme: WebXpress
 
-## Project structure
+## Problem
+Surplus food and the people who could use it may not find each other in time.
 
-- `frontend/` — original HTML/CSS/JavaScript website, separated into files
-- `backend/app.py` — Flask API routes
-- `backend/config.py` — environment configuration
-- `backend/db.py` — MySQL connection pool
-- `backend/requirements.txt` — Python dependencies
-- `backend/.env.example` — sample environment variables
-- `database/shareplate.sql` — database and table creation script
+## Objectives
+- Show available surplus food in one place
+- Make donating and claiming food simple
+- Estimate the impact of shared meals
 
-## 1. Set up MySQL
+## Features
+**Website (demo with sample data)**
+- Food listings with expiry countdown
+- Donation form and filters
+- Simulated volunteer pickup
+- Impact calculator and pop-up messages
 
-1. Start MySQL Server.
-2. Open MySQL Workbench or the MySQL command line.
-3. Run the complete `database/shareplate.sql` script.
+**Backend API (not yet connected to the website)**
+- Register and login with hashed passwords
+- Donations, claims, pickup status and notifications
+- Admin summary and CSV report
 
-## 2. Set up Flask
+## Technologies
+HTML, CSS, Tailwind CSS, JavaScript, Python (Flask), MySQL
 
-Open a terminal in the `backend` folder and run:
+## Run the website
+Open `frontend/index.html` in a browser (internet needed).
 
-```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-pip install -r requirements.txt
-```
+## Run the backend
+1. Run `database/shareplate.sql` in MySQL.
+2. In `backend`, run `pip install -r requirements.txt`.
+3. Set the variables listed in `.env.example` in your terminal (the code does not load `.env` by itself).
+4. Run `python app.py`.
 
-Copy `.env.example` to `.env` and enter your MySQL password and a strong `SECRET_KEY`.
+## Future work
+Connect the website to the API and deploy it online.
 
-Run the API:
-
-```bash
-python app.py
-```
-
-API health check: `http://127.0.0.1:5000/api/health`
-
-## 3. Open the original website
-
-Open `frontend/index.html` with VS Code Live Server. The original page remains a front-end demonstration and its existing sample cards/modal interactions are client-side. The new API is provided separately; the original UI has not yet been wired to every API route. Use an API client such as Postman to test the backend endpoints, or connect the frontend forms to the endpoints before presenting it as an integrated full-stack application.
-
-## Main API endpoints
-
-- `POST /api/register` — create donor, NGO or volunteer account
-- `POST /api/login`, `POST /api/logout`, `GET /api/me` — session authentication
-- `GET /api/donations` — browse and search available food
-- `POST /api/donations` — donor creates a donation
-- `POST /api/donations/<id>/claim` — NGO/volunteer claims food
-- `GET /api/my/donations`, `GET /api/my/claims` — personal history
-- `PATCH /api/claims/<id>/status` — volunteer updates pickup/delivery
-- `GET /api/notifications` — notifications
-- `GET /api/admin/summary`, `GET /api/admin/users` — admin dashboard data
-- `GET /api/admin/report.csv` — download donation report
-
-## Create an admin account
-
-1. Register a normal account using `/api/register`.
-2. In MySQL run:
-
-```sql
-UPDATE users SET role='admin' WHERE email='your-admin-email@example.com';
-```
-
-3. Log out and log in again so the session receives the admin role.
-
-## Important implementation notes
-
-- Passwords are stored as Werkzeug password hashes, not plain text.
-- The backend uses session cookies. For production, serve over HTTPS, set a strong secret key, add CSRF protection, rate limiting, input validation, logging and backups.
-- This project implements pickup status updates, not continuous GPS/live-map tracking. Live tracking requires a location provider, user consent and a secure mobile/browser location-sharing workflow.
-- Notifications are stored in the database and returned by an API; real-time push/email/SMS delivery needs an additional provider.
-- The original front-end prototype still uses sample data. The API is a backend starter and needs frontend API integration for a fully connected production system.
+## Team 1
+1. Varsha 
+2. Sajeetha
+3. Veera lakshmi
+4. Padma sree
+5. Tanushri
+6. Dharshini
